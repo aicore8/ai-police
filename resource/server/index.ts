@@ -5,4 +5,6 @@ import "./shots";
 import "./sightings";
 import "./warrants";
 import "./panic";
+import "./callsign";
+import "./softCuffs";
 import "./qb";

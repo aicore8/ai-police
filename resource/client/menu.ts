@@ -106,8 +106,35 @@ async function openMenu(): Promise<void> {
         label: Locale("POLICE_ACTION_BACKUP"),
         icon: "people-group",
       },
+      {
+        id: "callsign",
+        label: Locale("POLICE_ACTION_CALLSIGN"),
+        icon: "id-badge",
+      },
     ],
   });
+  if (picked === "callsign") {
+    const values = await input({
+      title: Locale("POLICE_ACTION_CALLSIGN"),
+      confirm: Locale("POLICE_CALLSIGN_CONFIRM"),
+      fields: [
+        {
+          name: "callsign",
+          label: Locale("POLICE_CALLSIGN_LABEL"),
+          type: "text",
+          maxLength: 8,
+        },
+      ],
+    });
+    if (!values) return;
+    if (
+      await callAction(EVENTS.callsign, [String(values.callsign ?? "")], {
+        fallback: "POLICE_ERR_CALLSIGN",
+      })
+    )
+      notify(Locale("POLICE_CALLSIGN_SET"), "success");
+    return;
+  }
   if (picked === "backup") {
     await callAction(EVENTS.backup, [], { fallback: "POLICE_ERR_DUTY" });
     return;

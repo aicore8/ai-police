@@ -41,8 +41,14 @@ export const EVENTS = {
   duty: "ai-police:duty",
   /** Client -> server: (x, y, z) the player fired a weapon (rate limited; only non-police count). */
   shot: "ai-police:shot",
-  /** Server -> target: (cuffed: boolean). */
+  /** Server -> target: (cuffed: boolean, soft: boolean). */
   cuffed: "ai-police:client:cuffed",
+  /** Callback: () -> { ok, difficulty } a soft-cuffed player starts an escape try (skill check on the client). */
+  breakBegin: "ai-police:break:begin",
+  /** Callback: (won: boolean) -> { ok, free } the escape try's result. */
+  breakResult: "ai-police:break:result",
+  /** Callback: (callsign) -> { ok } an officer sets their callsign (character metadata `callsign`, QB's key). */
+  callsign: "ai-police:callsign",
   /** Server -> target: (officer netId | null) attach to the officer, or let go. */
   escort: "ai-police:client:escort",
   /** Server -> target: (vehicle netId | null) sit in the back of a vehicle, or get out. */

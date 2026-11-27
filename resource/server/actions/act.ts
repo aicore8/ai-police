@@ -48,11 +48,9 @@ export function act(
     return fail("POLICE_ERR_FAR");
   switch (action) {
     case "cuff":
-      setCuffed(target, !cuffed.has(target));
-      if (!cuffed.has(target) && escorting.get(source) === target) {
-        escorting.delete(source);
-        emitNet(EVENTS.escort, target, null);
-      }
+      // A soft cuff (the handcuffs item) is hardened first; a hard one comes off.
+      if (cuffed.get(target)?.soft) setCuffed(target, true);
+      else setCuffed(target, !cuffed.has(target));
       break;
     case "escort": {
       if (!cuffed.has(target)) return fail("POLICE_ERR_NOT_CUFFED");

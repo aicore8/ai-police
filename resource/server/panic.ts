@@ -8,6 +8,7 @@ import {
 import { fail } from "@aicore8/lib/shared";
 import { Locale } from "common";
 import { EVENTS } from "common/police";
+import { callsignOf } from "./callsign";
 import { onDutyOfficer, settings } from "./content";
 
 /**
@@ -25,7 +26,10 @@ function call(source: number, urgent: boolean) {
   if (charId === null || charId === undefined) return fail("POLICE_ERR_DUTY");
   const cooldowns = urgent ? panicCooldown : backupCooldown;
   if (!cooldowns.take(charId, COOLDOWN_MS)) return fail("POLICE_ERR_CALL_WAIT");
-  const name = online.name(source);
+  const callsign = callsignOf(source);
+  const name = callsign
+    ? `[${callsign}] ${online.name(source)}`
+    : online.name(source);
   dispatch.alert({
     code: urgent ? "10-99" : "10-78",
     title: Locale(urgent ? "POLICE_ALERT_PANIC" : "POLICE_ALERT_BACKUP"),

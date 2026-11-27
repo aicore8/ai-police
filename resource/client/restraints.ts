@@ -1,11 +1,18 @@
 import {
   cache,
+  callAction,
   controls,
   gestures,
+  Keybind,
+  keyHints,
+  notify,
   onServerEvent,
   player,
+  skillCheck,
   waitForEntity,
 } from "@aicore8/lib/client";
+import type { SkillDifficulty } from "@aicore8/shared";
+import { Locale } from "common";
 import { readId } from "@aicore8/lib/shared";
 import { EVENTS } from "common/police";
 
@@ -20,10 +27,22 @@ const BLOCKED = [
  */
 class Restraints {
   isCuffed = false;
+  /** Cuffed with the handcuffs item: the player may try to break free (the server counts the tries). */
+  isSoft = false;
   private hold: { stop(): void } | null = null;
+  /** An escape try is running (one at a time). */
+  breaking = false;
 
-  async setCuffed(on: boolean): Promise<void> {
+  async setCuffed(on: boolean, soft = false): Promise<void> {
     this.isCuffed = on;
+    this.isSoft = on && soft;
+    if (this.isSoft)
+      keyHints.show("police_break", {
+        label: Locale("POLICE_HINT_BREAK"),
+        keybind: "police_breakcuffs",
+        icon: "hand-fist",
+      });
+    else keyHints.hide("police_break");
     if (on) controls.disable("cuffed", BLOCKED);
     else controls.enable("cuffed");
     this.hold?.stop();
@@ -79,10 +98,37 @@ class Restraints {
 
 export const restraints = new Restraints();
 
+/** One escape try from a soft cuff: the server opens it and picks the difficulty, the skill check runs here. */
+async function breakFree(): Promise<void> {
+  if (!restraints.isSoft || restraints.breaking) return;
+  restraints.breaking = true;
+  try {
+    const begun = await callAction(EVENTS.breakBegin, [], {
+      fallback: "POLICE_ERR_NOT_SOFT",
+    });
+    if (!begun) return;
+    const won = await skillCheck(begun.difficulty as SkillDifficulty);
+    const result = await callAction(EVENTS.breakResult, [won], {
+      fallback: "POLICE_ERR_NOT_SOFT",
+    });
+    if (result && result.free !== true)
+      notify(Locale("POLICE_BREAK_FAILED"), "error");
+  } finally {
+    restraints.breaking = false;
+  }
+}
+
+new Keybind({
+  name: "police_breakcuffs",
+  description: Locale("KEYBIND_BREAK"),
+  defaultKey: "Z",
+  onPressed: () => void breakFree(),
+});
+
 onServerEvent(
   EVENTS.cuffed,
-  { args: ([on]) => [on === true] as const },
-  (on) => void restraints.setCuffed(on),
+  { args: ([on, soft]) => [on === true, soft === true] as const },
+  (on, soft) => void restraints.setCuffed(on, soft),
 );
 onServerEvent(
   EVENTS.escort,
