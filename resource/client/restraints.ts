@@ -40,7 +40,7 @@ class Restraints {
       keyHints.show("police_break", {
         label: Locale("POLICE_HINT_BREAK"),
         keybind: "police_breakcuffs",
-        icon: "hand-fist",
+        icon: "handcuffs",
       });
     else keyHints.hide("police_break");
     if (on) controls.disable("cuffed", BLOCKED);

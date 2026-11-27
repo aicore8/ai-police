@@ -109,7 +109,7 @@ async function openMenu(): Promise<void> {
       {
         id: "callsign",
         label: Locale("POLICE_ACTION_CALLSIGN"),
-        icon: "id-badge",
+        icon: "id-card",
       },
     ],
   });
