@@ -14,6 +14,7 @@ const ACTIONS: readonly string[] = [
   "fine",
   "jail",
   "impound",
+  "seize",
 ] satisfies Action[];
 
 onClientCallback(

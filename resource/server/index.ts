@@ -4,3 +4,5 @@ import "./duty";
 import "./shots";
 import "./sightings";
 import "./warrants";
+import "./panic";
+import "./qb";

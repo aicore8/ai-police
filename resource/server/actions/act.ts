@@ -6,6 +6,7 @@ import {
   inventory,
   isNear,
   mdt,
+  money,
   notify,
   online,
   plateOf,
@@ -104,6 +105,30 @@ export function act(
       emitNet(EVENTS.escort, target, null);
       setCuffed(target, false);
       break;
+    }
+    case "seize": {
+      // Every bit of cash of a cuffed or downed person goes to the officer (kora_police seize, GPL-3.0).
+      if (!cuffed.has(target) && deadState.get(target) !== true)
+        return fail("POLICE_ERR_NOT_CUFFED");
+      const cash = Math.floor(money.get(target, "cash") ?? 0);
+      if (cash <= 0) return fail("POLICE_ERR_NO_CASH");
+      if (
+        !money.transfer(
+          { source: target, account: "cash" },
+          { source, account: "cash" },
+          cash,
+          "police:seize",
+        )
+      )
+        return fail("POLICE_ERR_NO_CASH");
+      notify(target, Locale("POLICE_SEIZED", cash), "warning", 8000);
+      notify(source, Locale("POLICE_SEIZED_OFFICER", cash), "success");
+      aiLog("actions", `seized $${cash} cash`, {
+        source,
+        target,
+        metadata: { amount: cash },
+      });
+      return { ok: true };
     }
     case "fine": {
       const amount = readInt(extra, 1, settings.value.maxFine);

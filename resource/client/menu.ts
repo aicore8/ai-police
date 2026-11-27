@@ -83,6 +83,7 @@ const ACTIONS = [
   { id: "fine", icon: "money-bill-wave", label: "POLICE_ACTION_FINE" },
   { id: "jail", icon: "handcuffs", label: "POLICE_ACTION_JAIL" },
   { id: "impound", icon: "square-parking", label: "POLICE_ACTION_IMPOUND" },
+  { id: "seize", icon: "sack-dollar", label: "POLICE_ACTION_SEIZE" },
 ] as const satisfies ReadonlyArray<{ id: Action; icon: string; label: string }>;
 
 async function openMenu(): Promise<void> {
@@ -100,8 +101,17 @@ async function openMenu(): Promise<void> {
         label: Locale("POLICE_ACTION_WARRANTS"),
         icon: "gavel",
       },
+      {
+        id: "backup",
+        label: Locale("POLICE_ACTION_BACKUP"),
+        icon: "people-group",
+      },
     ],
   });
+  if (picked === "backup") {
+    await callAction(EVENTS.backup, [], { fallback: "POLICE_ERR_DUTY" });
+    return;
+  }
   if (picked === "warrants") {
     if ((await warrantsMenu()) === MENU_BACK) await openMenu();
     return;
@@ -120,6 +130,16 @@ radial.add({
 });
 onPlayerData("duty", () => radial.refresh());
 world.onChange("settings", () => radial.refresh());
+
+// Panic: no default key (players bind it in the FiveM key settings), an urgent call to every police job.
+new Keybind({
+  name: "police_panic",
+  description: Locale("KEYBIND_PANIC"),
+  onPressed: () => {
+    if (!onDuty() || restraints.isCuffed) return;
+    void callAction(EVENTS.panic, [], { fallback: "POLICE_ERR_DUTY" });
+  },
+});
 
 new Keybind({
   name: "police_menu",

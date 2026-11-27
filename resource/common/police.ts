@@ -17,7 +17,8 @@ export type Action =
   | "search"
   | "fine"
   | "jail"
-  | "impound";
+  | "impound"
+  | "seize";
 
 export const EVENTS = {
   /** Callback: (action, target serverId | vehicle netId, extra?) -> { ok } an officer acts on the closest player / vehicle. */
@@ -32,6 +33,10 @@ export const EVENTS = {
   warrantAdd: "ai-police:warrants:add",
   /** Callback: (warrantId) -> { ok } clear a warrant. */
   warrantClear: "ai-police:warrants:clear",
+  /** Callback: () -> { ok } an on-duty officer's panic call (10-99) to every police job. */
+  panic: "ai-police:panic",
+  /** Callback: () -> { ok } an on-duty officer asks for backup (10-78). */
+  backup: "ai-police:backup",
   /** Callback: (stationId) -> { ok, onDuty } toggle duty at a station. */
   duty: "ai-police:duty",
   /** Client -> server: (x, y, z) the player fired a weapon (rate limited; only non-police count). */
