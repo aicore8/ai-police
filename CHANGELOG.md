@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0](https://github.com/aicore8/ai-police/compare/v0.3.1...v0.4.0) (2026-11-28)
+
+
+### New Features
+
+* police jobs go on duty only at a station ([6861e42](https://github.com/aicore8/ai-police/commit/6861e42ec7aaed232c674ddcd803a752cc963646))
+* soft cuffs with escape tries, cuffs on the wrists, officer callsign ([d80fb12](https://github.com/aicore8/ai-police/commit/d80fb12416ccab38ae6405ca3c2d9456188b3d0f))
+* take cash, panic and backup calls, qb-policejob server events ([4da77d0](https://github.com/aicore8/ai-police/commit/4da77d0d2c9190ff307873f5e5f72e4d5a0b31e2))
+
+
+### Bug Fixes
+
+* **locales:** gender-neutral wording in the sightings note ([5e08e61](https://github.com/aicore8/ai-police/commit/5e08e617fa73e0d77ddf3fb536c7c70745d95193))
+* use icon names the UI knows (handcuffs, id-card) ([015c655](https://github.com/aicore8/ai-police/commit/015c655bb987001ca0db802b3ce7f087f431f5ff))
+
 ## [0.3.1](https://github.com/aicore8/ai-police/compare/v0.3.0...v0.3.1) (2026-11-18)
 
 
