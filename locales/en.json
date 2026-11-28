@@ -124,7 +124,7 @@
   "ADMIN_TAB_SIGHTINGS": "Wanted sightings",
   "ADMIN_TAB_SIGHTINGS_DESC": "Alert the police when a wanted player uses an ATM, a shop, a clothing store, a garage or a phone.",
   "ADMIN_C_SIGHTINGS": "Wanted sightings",
-  "ADMIN_C_SIGHTINGS_DESC": "A player with an active warrant may be reported when a place sees him. Warrants come from the MDT and / or ai-core's own warrants (officers issue them in the job menu, admins on a character's Players page); ai-core's MDT card decides which count.",
+  "ADMIN_C_SIGHTINGS_DESC": "A player with an active warrant may be reported when a place sees them. Warrants come from the MDT and / or ai-core's own warrants (officers issue them in the job menu, admins on a character's Players page); ai-core's MDT card decides which count.",
   "ADMIN_F_SIGHTINGS": "Report wanted players",
   "ADMIN_H_SIGHTINGS": "On-duty officers of the police jobs get an alert with the suspect's name, sex, vehicle and a map blip, through the alert script ai-core uses.",
   "ADMIN_F_SIGHT_COOLDOWN": "Wait between reports",
