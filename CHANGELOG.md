@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/aicore8/ai-police/compare/v0.4.0...v0.4.1) (2026-12-22)
+
+
+### Documentation
+
+* menus, prompts and progress come from ai-lib ([3556269](https://github.com/aicore8/ai-police/commit/35562693d76473c44d65a578e7985a048d40e669))
+* **rules:** match the note to the current code ([62a2664](https://github.com/aicore8/ai-police/commit/62a2664d2a66c854d521ee9ee7b1864eb14826c8))
+
 ## [0.4.0](https://github.com/aicore8/ai-police/compare/v0.3.1...v0.4.0) (2026-11-28)
 
 
