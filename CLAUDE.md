@@ -1,6 +1,6 @@
 # ai-police
 
-Police work for on-duty members of the panel's police jobs: a job menu (F6, ai-lib's menu) to cuff, escort, seat / unseat, search, fine, impound and manage warrants; duty points; shot alerts and wanted sightings (through lib `dispatch`; the alert cards are ai-policealert's). Depends on ai-core (jobs, duty, money, menu, input, prompts); the active inventory through ai-core's inventory layer (lib `inventory`) (search), ai-vehicles (impound) optional.
+Police work for on-duty members of the panel's police jobs: a job menu (F6, ai-lib's menu) to cuff, escort, seat / unseat, search, fine, impound and manage warrants; duty points; shot alerts and wanted sightings (through lib `dispatch`; the alert cards are ai-policealert's). Depends on ai-core (jobs, duty, money) and ai-lib's UI (menu, input and prompts); the active inventory through ai-core's inventory layer (lib `inventory`) (search), ai-vehicles (impound) optional.
 
 ## Decisions
 
